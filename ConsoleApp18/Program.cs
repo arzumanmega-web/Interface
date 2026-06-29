@@ -6,14 +6,14 @@ namespace ConsoleApp18
 {
 
 
-    interface ICalc
+    interface ICalc //Task1
     {
         int Less(int valueToCompare);
         int Greater(int valueToCompare);
     }
 
 
-    interface IOutput2
+    interface IOutput2 //Task2
     {
         void ShowEven();
 
@@ -21,7 +21,7 @@ namespace ConsoleApp18
     }
 
 
-    interface ICalc2
+    interface ICalc2 //Task3
     {
         int CountDistinct();
 
@@ -44,6 +44,14 @@ namespace ConsoleApp18
             }
         }
 
+        public IEnumerator GetEnumerator()
+        {
+            if (array == null)
+            {
+                throw new ArgumentNullException("array is null");//bunu asagidaki xeberdarliq getsin deye yazmisam
+            }
+            return array.GetEnumerator();
+        }
         public int Less(int valueToCompare)
         {
             if (array == null)
@@ -76,15 +84,6 @@ namespace ConsoleApp18
                 }
             }
             return count;
-        }
-
-        public IEnumerator GetEnumerator()
-        {
-            if (array == null)
-            {
-                throw new ArgumentNullException("array is null");//bunu asagidaki xeberdarliq getsin deye yazmisam
-            }
-            return array.GetEnumerator();
         }
 
         public void ShowEven()
